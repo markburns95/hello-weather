@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risograph Zine — Midvale, UT · Nov 29, 2026</title>
+<style>
+:root{--paper:#f4efe1;--pink:#ff48b0;--blue:#0078bf;--ink:#1d1d3b}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d3c0;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);padding:18px;display:flex;justify-content:center}
+.sheet{width:100%;max-width:720px;background:var(--paper);padding:26px 22px;box-shadow:0 2px 0 #b9b29b,0 10px 24px #0003;
+background-image:radial-gradient(#0001 1px,transparent 1px);background-size:5px 5px}
+h1{margin:0;font-size:clamp(40px,11vw,84px);line-height:.9;text-transform:uppercase;letter-spacing:-2px;color:var(--pink);
+text-shadow:5px 4px 0 var(--blue);mix-blend-mode:multiply}
+.sub{font:700 13px "Courier New",monospace;margin:14px 0 22px;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+.row{display:grid;grid-template-columns:64px 1fr 90px;gap:12px;align-items:center;margin:10px 0;padding:8px 0;border-bottom:2px dashed var(--blue)}
+.t{font-weight:900;font-size:22px;color:var(--blue)}
+.bar{height:26px;background:var(--pink);mix-blend-mode:multiply;position:relative;transform:translate(3px,2px)}
+.bar::after{content:"";position:absolute;inset:0;background:var(--blue);opacity:.35;transform:translate(-5px,-3px);width:100%}
+.deg{font-weight:900;font-size:26px;text-align:right}
+.p{grid-column:2/4;font:700 12px "Courier New",monospace;text-transform:uppercase}
+.p b{color:var(--pink)}
+.note{margin-top:20px;font:12px/1.4 "Courier New",monospace;border:2px solid var(--ink);padding:10px;transform:rotate(-.6deg)}
+</style></head><body><main class="sheet">
+<h1>The Midvale<br>Morning Zine</h1>
+<div class="sub">Issue Nov 29 2026 · zip 84047 · 5–10 AM · two-ink print</div>
+<div id="rows"></div>
+<div class="note">★ Heads up: live forecast feed was unreachable when this issue was printed. Figures are typical late-November estimates for Midvale, not a real-time forecast.</div>
+</main>
+<script>
+const d=[["5 AM",26,0],["6 AM",25,0],["7 AM",25,0],["8 AM",27,0],["9 AM",30,0],["10 AM",33,0]];
+document.getElementById("rows").innerHTML=d.map(([h,t,p])=>`<div class="row"><div class="t">${h}</div><div class="bar" style="width:${(t-10)*3}%"></div><div class="deg">${t}°F</div><div class="p">Precip: <b>${p.toFixed(2)} in</b> · ${p?"wet":"dry"}</div></div>`).join("");
+</script></body></html>
