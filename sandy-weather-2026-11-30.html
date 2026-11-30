@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handheld RPG Menu — Midvale, UT · Nov 30, 2026</title>
+<style>
+:root{--c0:#0f380f;--c1:#306230;--c2:#8bac0f;--c3:#9bbc0f}
+*{box-sizing:border-box}
+body{margin:0;background:#5b5f97;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;font-family:"Courier New",monospace}
+.console{width:100%;max-width:520px;background:#c9c6d6;border-radius:14px 14px 60px 14px;padding:22px;box-shadow:0 8px 0 #9a97ad,0 14px 30px #0006}
+.bezel{background:#4a4a5e;border-radius:10px 10px 36px 10px;padding:18px 22px}
+.screen{background:var(--c3);color:var(--c0);padding:12px;border:4px solid var(--c0);image-rendering:pixelated;
+background-image:repeating-linear-gradient(0deg,#0000 0 2px,#0f380f10 2px 3px)}
+.box{border:4px double var(--c0);padding:10px;margin-bottom:10px}
+h1{font-size:15px;margin:0 0 4px;text-transform:uppercase;letter-spacing:1px}
+.sub{font-size:12px}
+.row{display:grid;grid-template-columns:62px 1fr 74px;gap:8px;align-items:center;font-size:14px;padding:5px 0;border-bottom:2px dotted var(--c1)}
+.row:last-child{border:0}
+.cur{visibility:hidden}.row.sel .cur{visibility:visible;animation:b 1s steps(2) infinite}
+.row.sel{background:var(--c2)}
+@keyframes b{50%{opacity:0}}
+.hp{height:12px;border:2px solid var(--c0);background:var(--c3)}
+.hp i{display:block;height:100%;background:var(--c0)}
+.t{text-align:right;font-weight:bold}
+.msg{font-size:12px;line-height:1.5;min-height:3.2em}
+.pad{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#6b2b52;font-weight:bold}
+.dpad{width:64px;height:64px;position:relative}
+.dpad:before,.dpad:after{content:"";position:absolute;background:#2b2b3a;border-radius:3px}
+.dpad:before{left:22px;top:0;width:20px;height:64px}.dpad:after{top:22px;left:0;height:20px;width:64px}
+.btns{display:flex;gap:12px;transform:rotate(-20deg)}
+.btn{width:40px;height:40px;border-radius:50%;background:#9c2f5d;display:grid;place-items:center;color:#fff;cursor:pointer;border:0;font:bold 14px monospace;box-shadow:0 3px 0 #6b1d3e}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.note{font-size:11px;color:#333;margin-top:12px;text-align:center}
+</style></head><body>
+<div class="console"><div class="bezel"><div class="screen">
+<div class="box"><h1>★ WEATHER QUEST ★</h1><div class="sub">AREA: MIDVALE, UT 84047<br>DAY: 11/30/2026 · 05:00–10:00</div></div>
+<div class="box" id="list"></div>
+<div class="box msg" id="msg"></div>
+</div></div>
+<div class="pad"><div class="dpad"></div><div class="btns"><button class="btn" id="b">B</button><button class="btn" id="a">A</button></div></div>
+<div class="note">Press A/B or ↑↓ to pick an hour. Figures are typical late-November estimates for Midvale (live forecast feed unreachable).</div></div>
+<script>
+const d=[["5 AM",28,0],["6 AM",27,0],["7 AM",27,0],["8 AM",29,0],["9 AM",33,0],["10 AM",37,0]];
+let s=0;const L=document.getElementById("list"),M=document.getElementById("msg");
+function r(){L.innerHTML=d.map((x,i)=>`<div class="row${i==s?" sel":""}" data-i="${i}"><span><span class="cur">▶</span>${x[0]}</span><span><div class="hp"><i style="width:${Math.min(100,x[1]*2)}%"></i></div></span><span class="t">${x[1]}°F</span></div>`).join("");
+const x=d[s];M.textContent=`${x[0]}: Temp ${x[1]}°F. Precip ${x[2]}% chance, 0.00 in. `+(x[1]<32?"It's freezing! Wear your Frost Cloak.":"The air warms. Cloak optional.");}
+L.onclick=e=>{const w=e.target.closest(".row");if(w){s=+w.dataset.i;r()}};
+a.onclick=()=>{s=(s+1)%6;r()};b.onclick=()=>{s=(s+5)%6;r()};
+onkeydown=e=>{if(e.key=="ArrowDown")a.click();if(e.key=="ArrowUp")b.click()};r();
+</script></body></html>
