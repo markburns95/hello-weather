@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split-Flap Departures — Midvale, UT · Dec 2, 2026</title>
+<style>
+:root{--bg:#15161a;--panel:#22242b;--flap:#0b0b0d;--txt:#f4c430;--dim:#8a7420;--w:#e9e9e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--w);font-family:"Helvetica Neue",Arial,sans-serif;min-height:100vh;padding:16px;display:flex;justify-content:center}
+.board{width:100%;max-width:760px;background:var(--panel);border-radius:10px;padding:18px;box-shadow:0 20px 50px #000a}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--txt);padding-bottom:8px;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(16px,4vw,24px);letter-spacing:.2em;text-transform:uppercase;color:var(--txt)}
+.date{font-size:13px;letter-spacing:.15em;color:var(--w)}
+.cols,.line{display:grid;grid-template-columns:70px 1fr 1fr 1fr;gap:8px;align-items:center}
+.cols{font-size:11px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;margin-bottom:6px}
+.line{margin-bottom:8px}
+.cells{display:flex;gap:2px}
+.f{position:relative;width:clamp(14px,3.6vw,26px);height:clamp(22px,5.4vw,38px);background:var(--flap);color:var(--txt);font:700 clamp(14px,3.6vw,24px)/clamp(22px,5.4vw,38px) "Courier New",monospace;text-align:center;border-radius:3px;overflow:hidden;animation:flip .5s ease-out backwards}
+.f::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+@keyframes flip{0%{transform:rotateX(-90deg);opacity:0}100%{transform:none;opacity:1}}
+.time .f{color:var(--w)}
+.bar{height:8px;background:var(--flap);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--txt)}
+.status{font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.on{color:#6fe28a}.delay{color:#ff8a5c}
+footer{margin-top:14px;font-size:11px;color:var(--dim);letter-spacing:.1em;border-top:1px solid #444;padding-top:8px;line-height:1.5}
+@media(max-width:520px){.cols,.line{grid-template-columns:54px 1fr 1fr}.c4{display:none}}
+</style></head><body>
+<main class="board">
+<header><h1>Midvale Weather Terminal</h1><div class="date">WED 02 DEC 2026 · ZIP 84047</div></header>
+<div class="cols"><div>Time</div><div>Temp °F</div><div>Precip chance</div><div class="c4">Status</div></div>
+<div id="rows"></div>
+<footer>PLATFORM 84047 · DEPARTURES 05:00–10:00 MST · Values are illustrative estimates (live forecast feed unavailable at generation time).</footer>
+</main>
+<script>
+const data=[["05:00",24,10,0],["06:00",23,10,0],["07:00",24,15,0],["08:00",27,20,0],["09:00",31,20,0],["10:00",35,15,0]];
+function cells(s){return [...s].map((c,i)=>`<span class="f" style="animation-delay:${i*60}ms">${c===" "?"&nbsp;":c}</span>`).join("")}
+let h="";data.forEach((d,r)=>{
+const st=d[2]>=20?["LIGHT SNOW?","delay"]:["ON TIME","on"];
+h+=`<div class="line"><div class="cells time">${cells(d[0])}</div>
+<div class="cells">${cells(String(d[1]).padStart(3," ")+"°F")}</div>
+<div><div class="cells">${cells(String(d[2]).padStart(3," ")+"%")}</div><div class="bar"><i style="width:${d[2]*3}%"></i></div></div>
+<div class="status c4 ${st[1]}">${st[0]}</div></div>`});
+document.getElementById("rows").innerHTML=h;
+</script></body></html>
