@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stained Glass Forecast — Midvale, UT · Dec 7, 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#17120e;color:#ecdcb8;font-family:Georgia,serif;text-align:center;padding:26px 14px 40px}
+h1{font-weight:400;font-size:1.3rem;letter-spacing:.3em;margin:0;text-transform:uppercase}
+.sub{opacity:.7;font-style:italic;margin:6px 0 24px}
+.window{max-width:760px;margin:auto;padding:14px;background:#2a2119;border-radius:140px 140px 8px 8px;border:6px solid #3b2f24}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#0c0a08;padding:8px;border-radius:130px 130px 4px 4px}
+.pane{margin:0}
+.glass{position:relative;aspect-ratio:3/4;border-radius:80px 80px 4px 4px;overflow:hidden;background:#000;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:12px;color:#fff;box-shadow:inset 0 0 14px #000}
+.glass::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--f);background:linear-gradient(to top,var(--c),color-mix(in srgb,var(--c) 55%,#fff));opacity:.95;animation:glow 5s ease-in-out infinite alternate}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 100%,#0003 0 8deg,transparent 8deg 16deg)}
+.t{position:relative;font-size:2.3rem;font-weight:400;text-shadow:0 2px 6px #000a}
+.p{position:relative;font-size:.8rem;font-style:normal;margin-top:4px;text-shadow:0 1px 4px #000}
+figcaption{margin-top:6px;letter-spacing:.2em;font-size:.8rem;color:#d9b66a}
+@keyframes glow{from{filter:brightness(.9)}to{filter:brightness(1.2)}}
+.note{max-width:560px;margin:24px auto 0;font-size:.8rem;opacity:.6;font-style:italic}
+@media(max-width:480px){.t{font-size:1.6rem}.window{border-radius:80px 80px 8px 8px}}
+</style></head><body>
+<h1>The Morning Window</h1>
+<div class="sub">Midvale, Utah 84047 · Monday, December 7, 2026 · 5 AM – 10 AM</div>
+<div class="window"><div class="grid">
+<figure class="pane" style="--c:#7a1f3d;--f:35.0%"><div class="glass"><span class="rays"></span><b class="t">24°</b><i class="p">☂ 0%<br>0.00 in</i></div><figcaption>5 AM</figcaption></figure>
+<figure class="pane" style="--c:#2b3f8f;--f:32.5%"><div class="glass"><span class="rays"></span><b class="t">23°</b><i class="p">☂ 5%<br>0.00 in</i></div><figcaption>6 AM</figcaption></figure>
+<figure class="pane" style="--c:#1f6b57;--f:32.5%"><div class="glass"><span class="rays"></span><b class="t">23°</b><i class="p">☂ 5%<br>0.00 in</i></div><figcaption>7 AM</figcaption></figure>
+<figure class="pane" style="--c:#b8791a;--f:40.0%"><div class="glass"><span class="rays"></span><b class="t">26°</b><i class="p">☂ 10%<br>0.00 in</i></div><figcaption>8 AM</figcaption></figure>
+<figure class="pane" style="--c:#8a3fa0;--f:50.0%"><div class="glass"><span class="rays"></span><b class="t">30°</b><i class="p">☂ 10%<br>0.00 in</i></div><figcaption>9 AM</figcaption></figure>
+<figure class="pane" style="--c:#b5362b;--f:60.0%"><div class="glass"><span class="rays"></span><b class="t">34°</b><i class="p">☂ 15%<br>0.00 in</i></div><figcaption>10 AM</figcaption></figure>
+</div></div>
+<p class="note">Taller colour = warmer air. The forecast service was unreachable when this page was generated; values are estimated typical early-December readings, not a live forecast.</p>
+</body></html>
