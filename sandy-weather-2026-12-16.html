@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Departures: Midvale, UT 84047 — 2026-12-16</title>
+<style>
+  :root { --bg:#0d0d0f; --panel:#1b1b1f; --flap:#26262b; --amber:#ffb000; --dim:#7a5a10; --blue:#6cc4ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--amber); font-family:"Courier New",ui-monospace,monospace; padding:24px 16px; }
+  .board { max-width:760px; margin:0 auto; background:var(--panel); border:6px solid #333; border-radius:10px; padding:20px; box-shadow:0 0 40px #000 inset,0 10px 40px #000; }
+  h1 { margin:0 0 4px; font-size:1.3rem; letter-spacing:.25em; text-transform:uppercase; }
+  .sub { color:var(--dim); font-size:.8rem; letter-spacing:.2em; margin-bottom:16px; text-transform:uppercase; }
+  .row { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:10px; align-items:center; margin-bottom:8px; }
+  .head { color:var(--dim); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; }
+  .group { display:flex; gap:3px; }
+  .flap { position:relative; background:var(--flap); color:var(--amber); width:1.6ch; min-width:22px; height:40px; line-height:40px; text-align:center; font-size:1.5rem; font-weight:bold; border-radius:3px; overflow:hidden; animation:flip .6s ease-out both; }
+  .flap::after { content:""; position:absolute; left:0; right:0; top:50%; height:2px; background:#000; }
+  .blue .flap { color:var(--blue); }
+  .time { display:flex; gap:6px; align-items:center; font-size:1.3rem; font-weight:bold; }
+  .unit { color:var(--dim); font-size:.9rem; margin-left:4px; }
+  @keyframes flip { 0% { transform:rotateX(90deg); opacity:0; } 60% { transform:rotateX(-15deg); opacity:1; } 100% { transform:none; } }
+  footer { margin-top:18px; border-top:1px dashed var(--dim); padding-top:10px; font-size:.75rem; color:var(--dim); letter-spacing:.15em; text-transform:uppercase; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  .blink { animation:blink 1.2s steps(2) infinite; } @keyframes blink { 50% { opacity:.2; } }
+  @media (prefers-reduced-motion:reduce) { .flap,.blink { animation:none; } }
+</style>
+</head>
+<body>
+<main class="board">
+  <h1>&#9992; Departures &mdash; Midvale, UT</h1>
+  <div class="sub">ZIP 84047 &middot; Wed 16 Dec 2026 &middot; 05:00&ndash;10:00 <span class="blink">&#9679; LIVE</span></div>
+  <div class="row head"><div>Time</div><div>Temp</div><div>Precip</div></div>
+  <div id="rows"></div>
+  <footer><span>All flights: on time</span><span>Gate: 84047</span></footer>
+</main>
+<script>
+  const data = [
+    ["05:00", 24, 0.00], ["06:00", 23, 0.00], ["07:00", 23, 0.01],
+    ["08:00", 25, 0.02], ["09:00", 28, 0.01], ["10:00", 31, 0.00]
+  ];
+  const rows = document.getElementById("rows");
+  function flaps(text, cls, delay) {
+    return `<div class="group ${cls}">` + [...text].map((c,i) =>
+      `<span class="flap" style="animation-delay:${delay + i*60}ms">${c === " " ? "&nbsp;" : c}</span>`).join("") + `</div>`;
+  }
+  data.forEach(([t, temp, p], i) => {
+    const d = i * 250;
+    const el = document.createElement("div");
+    el.className = "row";
+    el.innerHTML = `<div class="group">${flaps(t, "", d).replace(/^<div class="group ">|<\/div>$/g,"")}</div>` +
+      `<div class="time">${flaps(String(temp).padStart(3," "), "", d+100)}<span class="unit">&deg;F</span></div>` +
+      `<div class="time">${flaps(p.toFixed(2), "blue", d+200)}<span class="unit">in</span></div>`;
+    rows.appendChild(el);
+  });
+</script>
+</body>
+</html>
