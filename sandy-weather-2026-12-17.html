@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label Maker: Midvale, UT 84047 — 2026-12-17</title>
+<style>
+  body { margin:0; padding:24px 14px; background:#d9d2c3 repeating-linear-gradient(90deg,#d2cbbb 0 2px,transparent 2px 6px); font-family:"Courier New",monospace; color:#222; }
+  .device { max-width:640px; margin:0 auto; background:#b3202a; border-radius:22px 22px 8px 8px; padding:18px 18px 26px; box-shadow:0 8px 0 #7d1119,0 18px 30px #0006; }
+  .brand { color:#f3e7c9; font-weight:bold; letter-spacing:.3em; font-size:.8rem; display:flex; justify-content:space-between; margin-bottom:10px; }
+  .slot { background:#2a2a2a; border-radius:6px; padding:14px 8px 18px; box-shadow:inset 0 4px 10px #000; }
+  .tape { display:block; width:fit-content; max-width:100%; margin:10px auto; padding:8px 18px; background:#111; color:#f4f4f0; font-weight:bold; font-size:1.15rem; letter-spacing:.12em; text-transform:uppercase; border-radius:2px; text-shadow:0 1px 0 #fff8,0 -1px 0 #000; box-shadow:0 2px 3px #0008, inset 0 0 0 1px #444; transform:rotate(var(--r,0deg)); animation:eject .5s ease-out both; animation-delay:var(--d,0s); }
+  .tape.blue { background:#1d4fa8; } .tape.clear { background:#e9e6dc; color:#111; text-shadow:0 1px 0 #fff,0 -1px 0 #0004; }
+  .tape.yellow { background:#f3c614; color:#111; text-shadow:0 1px 0 #fff6; }
+  .tape small { font-size:.7rem; opacity:.8; margin-left:.6em; }
+  .note { text-align:center; color:#f3e7c9; font-size:.72rem; margin-top:12px; letter-spacing:.08em; }
+  @keyframes eject { from { transform:translateY(-14px) rotate(var(--r,0deg)); opacity:0; clip-path:inset(0 100% 0 0);} to { opacity:1; clip-path:inset(0 0 0 0);} }
+  @media (prefers-reduced-motion:reduce){ .tape{animation:none} }
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="brand"><span>EMBOSS-O-MATIC 5000</span><span>THU 12/17</span></div>
+  <div class="slot" id="slot">
+    <span class="tape clear" style="--r:-.6deg">MIDVALE UT 84047 &bull; 5-10 AM</span>
+  </div>
+  <div class="note">Estimated values: live forecast feed unavailable at build time.</div>
+</div>
+<script>
+  const data = [["5 AM",22,0.00],["6 AM",22,0.00],["7 AM",21,0.00],["8 AM",23,0.00],["9 AM",27,0.00],["10 AM",30,0.00]];
+  const slot = document.getElementById("slot");
+  data.forEach(([t,temp,p],i)=>{
+    const a = document.createElement("span");
+    a.className = "tape " + (i%2 ? "blue" : "");
+    a.style.cssText = `--r:${(i%3-1)*.8}deg;--d:${i*.25}s`;
+    a.innerHTML = `${t} &#9656; ${temp}&deg;F`;
+    const b = document.createElement("span");
+    b.className = "tape yellow";
+    b.style.cssText = `--r:${(1-i%3)*.7}deg;--d:${i*.25+.12}s`;
+    b.innerHTML = `PRECIP ${p.toFixed(2)} IN`;
+    slot.append(a,b);
+  });
+</script>
+</body>
+</html>
