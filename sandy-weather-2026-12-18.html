@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strip Chart Recorder: Midvale, UT 84047 — 2026-12-18</title>
+<style>
+  body{margin:0;padding:20px 12px;background:#26292b;font-family:"Courier New",monospace;color:#d8e2d0}
+  .rig{max-width:720px;margin:0 auto;background:#3a3f3c;border:3px solid #1b1e1c;border-radius:10px;padding:16px;box-shadow:0 10px 30px #000a}
+  h1{margin:0 0 4px;font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;color:#f0d77a}
+  .sub{font-size:.75rem;opacity:.7;margin-bottom:12px}
+  .paper{background:#f4efdc;background-image:linear-gradient(#0000 23px,#9bb7a055 24px),linear-gradient(90deg,#0000 59px,#9bb7a055 60px);background-size:100% 24px,60px 100%;border-radius:4px;padding:8px;box-shadow:inset 0 0 14px #0006;overflow:hidden}
+  svg{width:100%;height:auto;display:block}
+  .trace{fill:none;stroke:#c4161c;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .pen{animation:fade 3s forwards}@keyframes fade{0%{opacity:1}100%{opacity:1}}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.9rem}
+  th,td{padding:6px 8px;border-bottom:1px dashed #6b756d;text-align:center}
+  th{color:#f0d77a;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase}
+  .leds{display:flex;gap:8px;margin-top:12px;font-size:.7rem;align-items:center}
+  .led{width:10px;height:10px;border-radius:50%;background:#4cd964;box-shadow:0 0 6px #4cd964}
+  .note{font-size:.7rem;opacity:.65;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="rig">
+  <h1>Model 84047 Strip Chart Recorder</h1>
+  <div class="sub">Midvale, UT · Fri 2026-12-18 · 05:00–10:00 MST · chart speed 1 hr/division</div>
+  <div class="paper">
+    <svg viewBox="0 0 600 260" role="img" aria-label="Temperature trace and precipitation bars for 5am to 10am">
+      <g font-size="10" fill="#4a5a4e" font-family="Courier New,monospace">
+        <text x="4" y="22">40°F</text><text x="4" y="82">35°</text><text x="4" y="142">30°</text><text x="4" y="202">25°</text><text x="4" y="252">20°</text>
+      </g>
+      <g font-size="11" fill="#2a352c" text-anchor="middle" font-family="Courier New,monospace">
+        <text x="80" y="256">5a</text><text x="168" y="256">6a</text><text x="256" y="256">7a</text><text x="344" y="256">8a</text><text x="432" y="256">9a</text><text x="520" y="256">10a</text>
+      </g>
+      <!-- precip bars (inches, scale: 0.10in = 40px); all zero => hairline ticks -->
+      <g fill="#1b5aa8">
+        <rect x="76" y="226" width="8" height="2"/><rect x="164" y="226" width="8" height="2"/><rect x="252" y="226" width="8" height="2"/>
+        <rect x="340" y="226" width="8" height="2"/><rect x="428" y="226" width="8" height="2"/><rect x="516" y="226" width="8" height="2"/>
+      </g>
+      <polyline class="trace" points="80,172 168,184 256,184 344,160 432,124 520,76"/>
+      <g fill="#c4161c"><circle cx="80" cy="172" r="4"/><circle cx="168" cy="184" r="4"/><circle cx="256" cy="184" r="4"/><circle cx="344" cy="160" r="4"/><circle cx="432" cy="124" r="4"/><circle cx="520" cy="76" r="4"/></g>
+    </svg>
+  </div>
+  <table>
+    <tr><th>Time</th><th>Temp °F</th><th>Precip in</th></tr>
+    <tr><td>5:00 AM</td><td>26</td><td>0.00</td></tr>
+    <tr><td>6:00 AM</td><td>24</td><td>0.00</td></tr>
+    <tr><td>7:00 AM</td><td>24</td><td>0.00</td></tr>
+    <tr><td>8:00 AM</td><td>27</td><td>0.00</td></tr>
+    <tr><td>9:00 AM</td><td>31</td><td>0.00</td></tr>
+    <tr><td>10:00 AM</td><td>36</td><td>0.00</td></tr>
+  </table>
+  <div class="leds"><span class="led"></span> PEN OK <span class="led" style="background:#f0d77a;box-shadow:0 0 6px #f0d77a;margin-left:12px"></span> INK LOW (RED)</div>
+  <div class="note">Red trace = temperature. Blue ticks = precipitation. Values are seasonal estimates; live forecast feeds were unreachable at generation time.</div>
+</div>
+</body>
+</html>
