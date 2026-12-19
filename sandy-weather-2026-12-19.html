@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperCard Stack: Midvale, UT 84047 — 2026-12-19</title>
+<style>
+  body{margin:0;min-height:100vh;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2' fill='%23000'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23000'/%3E%3C/svg%3E");
+       font-family:"Geneva","Chicago","Courier New",monospace;color:#000;padding:20px 12px;box-sizing:border-box}
+  .win{max-width:640px;margin:0 auto;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000}
+  .title{height:20px;border-bottom:2px solid #000;background:repeating-linear-gradient(#000 0 1px,#fff 1px 3px);text-align:center;position:relative}
+  .title span{background:#fff;padding:0 10px;font-weight:bold;font-size:13px;line-height:20px;display:inline-block}
+  .title i{position:absolute;left:8px;top:3px;width:12px;height:12px;border:2px solid #000;background:#fff}
+  .card{padding:18px}
+  h1{font-size:20px;margin:0 0 4px}
+  .note{font-size:12px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{border:2px solid #000;padding:8px;text-align:center}
+  th{background:#000;color:#fff}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button{font:inherit;font-weight:bold;background:#fff;border:2px solid #000;border-radius:8px;padding:6px 14px;box-shadow:2px 2px 0 #000;cursor:pointer}
+  button:active{background:#000;color:#fff;box-shadow:none}
+  #readout{margin-top:14px;border:2px dashed #000;padding:10px;min-height:42px;font-size:14px}
+  .bar{display:inline-block;height:10px;background:#000;vertical-align:middle}
+  .drop{display:inline-block;width:6px;height:6px;background:#000;margin-right:2px;border-radius:50%}
+  .stack{font-size:11px;margin-top:12px;text-align:right}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="title"><i></i><span>Midvale Weather ▸ Card 1 of 1</span></div>
+  <div class="card">
+    <h1>Midvale, UT 84047</h1>
+    <p class="note">Saturday, December 19, 2026 · 5:00 AM – 10:00 AM · values are estimates (live feed unavailable)</p>
+    <table id="t">
+      <thead><tr><th>Time</th><th>Temp</th><th>Chart</th><th>Precip</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="btns">
+      <button onclick="show(0)">◀ First</button>
+      <button onclick="step(-1)">◀ Prev</button>
+      <button onclick="step(1)">Next ▶</button>
+      <button onclick="show(5)">Last ▶|</button>
+    </div>
+    <div id="readout">Click a row or a button.</div>
+    <div class="stack">Stack: Hello Weather · Home ⌂</div>
+  </div>
+</div>
+<script>
+  var d=[["5 AM",24,0],["6 AM",23,0],["7 AM",23,0.01],["8 AM",25,0.02],["9 AM",28,0.01],["10 AM",31,0]];
+  var cur=0, tb=document.querySelector("tbody");
+  d.forEach(function(r,i){
+    var tr=document.createElement("tr");
+    var drops=r[2]>0?new Array(Math.ceil(r[2]*100)+1).join('<span class="drop"></span>'):"—";
+    tr.innerHTML="<td>"+r[0]+"</td><td>"+r[1]+"°F</td><td><span class='bar' style='width:"+((r[1]-15)*5)+"px'></span></td><td>"+drops+" "+r[2].toFixed(2)+" in</td>";
+    tr.onclick=function(){show(i)};tb.appendChild(tr);
+  });
+  function show(i){cur=Math.max(0,Math.min(5,i));
+    [].forEach.call(tb.rows,function(r,j){r.style.background=j==cur?"#000":"";r.style.color=j==cur?"#fff":"";});
+    var r=d[cur];document.getElementById("readout").textContent=r[0]+": "+r[1]+"°F, precipitation "+r[2].toFixed(2)+" in.";}
+  function step(n){show(cur+n)}
+  show(0);
+</script>
+</body>
+</html>
