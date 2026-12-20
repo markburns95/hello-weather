@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risograph Zine: Midvale, UT 84047 — 2026-12-20</title>
+<style>
+  :root{--pink:#ff48b0;--blue:#0078bf;--paper:#f6f0e2;--ink:#1d2a5b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--blue);font-family:"Courier New",monospace;padding:24px 14px;
+    background-image:radial-gradient(rgba(0,120,191,.12) 1px,transparent 1.5px);background-size:6px 6px}
+  .page{max-width:560px;margin:0 auto}
+  h1{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(44px,13vw,84px);line-height:.9;margin:0;text-transform:uppercase;
+    color:var(--pink);text-shadow:4px 4px 0 var(--blue);mix-blend-mode:multiply;transform:rotate(-2deg)}
+  .sub{margin:14px 0 22px;font-weight:bold;background:var(--blue);color:var(--paper);display:inline-block;padding:3px 8px;transform:rotate(1deg)}
+  .row{display:grid;grid-template-columns:64px 1fr 84px;align-items:center;gap:10px;margin:10px 0;padding:8px;border:3px solid var(--blue);
+    background:rgba(255,255,255,.4);cursor:pointer}
+  .row:nth-child(even){border-color:var(--pink);color:var(--pink)}
+  .row.on{background:var(--blue);color:var(--paper);transform:rotate(-1deg)}
+  .row:nth-child(even).on{background:var(--pink)}
+  .t{font-family:Impact,sans-serif;font-size:20px}
+  .bar{height:18px;background:currentColor;mix-blend-mode:multiply;opacity:.85}
+  .row.on .bar{background:var(--paper)}
+  .v{text-align:right;font-weight:bold}
+  .v small{display:block;font-size:12px}
+  .foot{margin-top:18px;font-size:12px;border-top:3px dashed var(--pink);padding-top:8px;color:var(--ink)}
+  .star{color:var(--pink);font-size:28px}
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="star">✶ ZINE No. 354 ✶</span>
+  <h1>Midvale<br>Weather</h1>
+  <div class="sub">Sun · Dec 20, 2026 · 84047 · 5–10 AM</div>
+  <div id="rows"></div>
+  <div class="foot">Printed in two spot colors, slightly off-register on purpose. Tap a row to ink it. Values are estimates (live feed unavailable). Temps in °F, precipitation in inches.</div>
+</div>
+<script>
+  var d=[["5AM",22,0],["6AM",21,0],["7AM",21,0],["8AM",23,0.01],["9AM",26,0.01],["10AM",29,0]];
+  var box=document.getElementById("rows");
+  d.forEach(function(r,i){
+    var e=document.createElement("div");e.className="row"+(i==0?" on":"");
+    e.innerHTML='<span class="t">'+r[0]+'</span><span class="bar" style="width:'+((r[1]-10)*4.5)+'%"></span><span class="v">'+r[1]+'°F<small>'+(r[2]?'💧 '+r[2].toFixed(2)+' in':'dry 0.00 in')+'</small></span>';
+    e.onclick=function(){[].forEach.call(box.children,function(c){c.classList.remove("on")});e.classList.add("on")};
+    box.appendChild(e);
+  });
+</script>
+</body>
+</html>
