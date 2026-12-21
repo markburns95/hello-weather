@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split-Flap Departure Board: Midvale, UT 84047 — 2026-12-21</title>
+<style>
+  :root{--bg:#15171a;--flap:#26292e;--txt:#f2c94c;--dim:#8a8f98}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:"Courier New",monospace;padding:20px 12px}
+  .board{max-width:640px;margin:0 auto;background:#0d0e10;border:6px solid #3a3d44;border-radius:10px;padding:16px}
+  h1{font-size:clamp(16px,4.5vw,22px);margin:0 0 4px;letter-spacing:.2em;text-transform:uppercase}
+  .sub{color:var(--dim);font-size:12px;margin-bottom:14px;letter-spacing:.1em}
+  .hdr,.line{display:grid;grid-template-columns:1.1fr 1.4fr 1.4fr;gap:8px;align-items:center}
+  .hdr{color:var(--dim);font-size:11px;letter-spacing:.2em;margin-bottom:6px}
+  .line{margin:6px 0}
+  .grp{display:flex;gap:2px}
+  .f{position:relative;width:clamp(16px,4.6vw,28px);height:clamp(26px,7vw,40px);background:var(--flap);border-radius:3px;
+    display:flex;align-items:center;justify-content:center;font-size:clamp(15px,4.4vw,26px);font-weight:bold;color:var(--txt);overflow:hidden}
+  .f::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#000}
+  .f.spin{animation:flip .12s linear infinite}
+  @keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
+  .dest{color:var(--txt)}
+  .rain .f{color:#7fd0ff}
+  .foot{margin-top:14px;font-size:11px;color:var(--dim);border-top:1px solid #333;padding-top:8px}
+  @media (prefers-reduced-motion:reduce){.f.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="board">
+  <h1>&#9992; Departures &middot; Midvale</h1>
+  <div class="sub">MON 21 DEC 2026 &middot; ZIP 84047 &middot; 05:00&ndash;10:00</div>
+  <div class="hdr"><span>TIME</span><span>TEMP &deg;F</span><span>PRECIP IN</span></div>
+  <div id="rows"></div>
+  <div class="foot">Now boarding: sweaters. Values are estimates (live feed unavailable). Click the board to re-shuffle the flaps.</div>
+</div>
+<script>
+  var d=[["05:00",24,"0.00"],["06:00",23,"0.00"],["07:00",23,"0.00"],["08:00",25,"0.01"],["09:00",28,"0.01"],["10:00",31,"0.00"]];
+  var box=document.getElementById("rows"),CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.- ";
+  function grp(s,cls){var g=document.createElement("span");g.className="grp "+(cls||"");
+    s.split("").forEach(function(c){var f=document.createElement("span");f.className="f";f.dataset.c=c;f.textContent=" ";g.appendChild(f)});return g}
+  d.forEach(function(r){
+    var l=document.createElement("div");l.className="line";
+    l.appendChild(grp(r[0]));l.appendChild(grp(String(r[1]).padStart(3," ")+"F"));l.appendChild(grp(r[2],"rain"));
+    box.appendChild(l);
+  });
+  function settle(f,delay){
+    var n=0,max=4+Math.floor(Math.random()*8)+delay;f.classList.add("spin");
+    var t=setInterval(function(){
+      n++;
+      if(n>=max){clearInterval(t);f.classList.remove("spin");f.textContent=f.dataset.c;}
+      else f.textContent=CH[Math.floor(Math.random()*CH.length)];
+    },70);
+  }
+  function run(){document.querySelectorAll(".f").forEach(function(f,i){settle(f,i%12)})}
+  run();document.querySelector(".board").addEventListener("click",run);
+</script>
+</body>
+</html>
