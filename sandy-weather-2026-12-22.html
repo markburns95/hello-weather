@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nixie Tube Panel: Midvale, UT 84047 — 2026-12-22</title>
+<style>
+body{margin:0;min-height:100vh;background:#120a06 radial-gradient(ellipse at 50% 0,#2a1608,#0a0503 70%);color:#ffb070;font-family:"Courier New",monospace;display:flex;flex-direction:column;align-items:center;padding:24px 12px}
+h1{font-size:1.1rem;letter-spacing:.3em;text-transform:uppercase;margin:0 0 4px;color:#d8a070;text-align:center}
+.sub{font-size:.75rem;color:#8a6040;letter-spacing:.2em;margin-bottom:24px;text-align:center}
+.panel{background:linear-gradient(#3a2a1e,#241810);border:3px solid #55402c;border-radius:10px;padding:18px;max-width:640px;width:100%;box-shadow:0 0 40px #000 inset,0 10px 30px #000}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed #55402c}
+.row:last-of-type{border:0}
+.t{width:70px;font-size:.9rem;color:#d8a070}
+.grp{display:flex;gap:5px;align-items:center}
+.lbl{font-size:.65rem;color:#8a6040;width:34px;text-align:center}
+.tube{width:34px;height:56px;border-radius:17px 17px 8px 8px;background:radial-gradient(ellipse at 50% 30%,#2a1208,#0a0402);border:2px solid #6a5036;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:bold;color:#ff8a2a;text-shadow:0 0 6px #ff6a00,0 0 16px #ff4a00,0 0 30px #c03000;animation:fl 4s infinite}
+.tube.off{color:#2a1208;text-shadow:none}
+.tube:nth-child(3n){animation-delay:-1.3s}.tube:nth-child(4n){animation-delay:-2.7s}
+@keyframes fl{0%,92%,100%{opacity:1}94%{opacity:.8}96%{opacity:.95}}
+.note{max-width:640px;margin-top:18px;font-size:.72rem;color:#8a6040;text-align:center;line-height:1.5}
+@media(max-width:480px){.tube{width:26px;height:44px;font-size:1.7rem}.t{width:52px;font-size:.75rem}.lbl{display:none}}
+</style></head><body>
+<h1>&#9737; Nixie Weather Panel &#9737;</h1>
+<div class="sub">MIDVALE, UT &middot; ZIP 84047 &middot; TUE 22 DEC 2026 &middot; 05:00&ndash;10:00</div>
+<div class="panel" id="p"></div>
+<div class="note">TEMP in &deg;F &middot; PRECIP in inches.<br>Values are seasonal-climate estimates; the live forecast feed was unreachable when this page was generated.</div>
+<script>
+var d=[["05:00",22,"0.00"],["06:00",21,"0.00"],["07:00",21,"0.00"],["08:00",23,"0.00"],["09:00",26,"0.00"],["10:00",29,"0.00"]];
+var p=document.getElementById("p");
+function tubes(s){return s.split("").map(function(c){return '<span class="tube'+(c==" "?" off":"")+'">'+(c==" "?"8":c)+'</span>'}).join("")}
+d.forEach(function(r){
+ var t=String(r[1]);while(t.length<3)t=" "+t;
+ p.innerHTML+='<div class="row"><div class="t">'+r[0]+'</div><div class="grp"><span class="lbl">TEMP</span>'+tubes(t)+'</div><div class="grp"><span class="lbl">PRCP</span>'+tubes(r[2])+'</div></div>';
+});
+</script></body></html>
