@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermal Receipt Weather: Midvale, UT 84047 — 2026-12-23</title>
+<style>
+body{margin:0;min-height:100vh;background:#c9c2b6 repeating-linear-gradient(90deg,#c9c2b6 0 3px,#c3bcb0 3px 6px);display:flex;justify-content:center;padding:30px 12px;font-family:"Courier New",monospace;color:#2a2a2a}
+.wrap{width:100%;max-width:380px}
+.slot{height:14px;background:#2b2b2b;border-radius:7px;box-shadow:0 4px 8px #0006}
+.receipt{background:#fbfaf5;margin:0 14px;padding:22px 20px 30px;box-shadow:0 8px 18px #0004;animation:print 2.5s steps(40) both;overflow:hidden;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100% repeat-x;padding-bottom:40px}
+@keyframes print{from{max-height:0}to{max-height:1400px}}
+h1{text-align:center;font-size:1.15rem;letter-spacing:.15em;margin:0}
+.c{text-align:center;font-size:.75rem}
+hr{border:0;border-top:2px dashed #555;margin:12px 0}
+.line{display:flex;justify-content:space-between;font-size:.9rem;padding:3px 0}
+.bar{font-size:.8rem;letter-spacing:-1px;color:#444;overflow:hidden;white-space:nowrap}
+.item{padding:6px 0}
+.item .line{font-weight:bold}
+.sub{font-size:.75rem;color:#666}
+.total{font-size:1.05rem;font-weight:bold}
+.note{font-size:.68rem;color:#777;text-align:center;margin-top:10px}
+.barcode{height:44px;margin:14px 10px 0;background:repeating-linear-gradient(90deg,#222 0 2px,#fff 2px 4px,#222 4px 5px,#fff 5px 8px,#222 8px 11px,#fff 11px 12px)}
+</style></head><body>
+<div class="wrap"><div class="slot"></div>
+<div class="receipt">
+<h1>SKY &amp; CO.</h1>
+<div class="c">MORNING CONDITIONS RECEIPT<br>MIDVALE, UT 84047<br>WED 12/23/2026 &nbsp; 05:00–10:00</div>
+<hr>
+<div class="line"><span>QTY</span><span>ITEM</span><span>TEMP / PRECIP</span></div>
+<hr>
+<div id="items"></div>
+<hr>
+<div class="line total"><span>LOW</span><span id="lo"></span></div>
+<div class="line total"><span>HIGH</span><span id="hi"></span></div>
+<div class="line total"><span>PRECIP SUBTOTAL</span><span id="pr"></span></div>
+<hr>
+<div class="c">THANK YOU FOR LOOKING UP<br>PLEASE DRESS ACCORDINGLY</div>
+<div class="barcode"></div>
+<div class="note">NOTE: Live weather feed was unreachable when this page was generated. Figures shown are illustrative placeholders, not a real forecast.</div>
+</div><div style="height:30px"></div></div>
+<script>
+const d=[[5,19,0],[6,18,0],[7,18,0.01],[8,20,0.02],[9,23,0.01],[10,26,0]];
+let h="",lo=99,hi=-99,pr=0;
+d.forEach(([hr,t,p])=>{lo=Math.min(lo,t);hi=Math.max(hi,t);pr+=p;
+h+=`<div class="item"><div class="line"><span>1x ${String(hr).padStart(2,"0")}:00 ${hr<12?"AM":"PM"}</span><span>${t}°F &nbsp; ${p.toFixed(2)}"</span></div><div class="bar">${"█".repeat(Math.round(t/1.2))}</div><div class="sub">${p>0?"snow/precip: "+"▒".repeat(Math.round(p*100))+" "+p.toFixed(2)+" in":"no precipitation"}</div></div>`});
+document.getElementById("items").innerHTML=h;
+</script>
+<script>
+document.getElementById("lo").textContent=Math.min(...[19,18,18,20,23,26])+"°F";
+document.getElementById("hi").textContent=Math.max(...[19,18,18,20,23,26])+"°F";
+document.getElementById("pr").textContent=(0.04).toFixed(2)+'"';
+</script>
+</body></html>
