@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card Catalog – Midvale, UT 84047 – 2026-12-24</title>
+<style>
+body{margin:0;min-height:100vh;background:#5a3a21;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 14px);font-family:"Courier New",monospace;color:#2a2118;display:flex;justify-content:center;padding:24px}
+.drawer{width:100%;max-width:640px;background:#8a5a33;border:6px solid #3d2713;border-radius:10px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.pull{width:90px;height:26px;margin:0 auto 14px;border-radius:13px;background:radial-gradient(circle at 50% 40%,#e6c36a,#8c6a1c);border:2px solid #3d2713;display:flex;align-items:center;justify-content:center;font-size:10px;color:#3d2713}
+.label{background:#f3e7c4;border:1px solid #3d2713;padding:6px 10px;text-align:center;font-size:13px;margin-bottom:14px}
+.card{background:#fbf6e6;border:1px solid #b9ab86;margin:0 0 -1px;padding:10px 16px 10px 56px;position:relative;box-shadow:0 2px 3px rgba(0,0,0,.25);background-image:linear-gradient(#bcd2e8 1px,transparent 1px);background-size:100% 22px;transform:translateX(var(--x,0))}
+.card::before{content:"";position:absolute;left:18px;bottom:8px;width:16px;height:16px;border-radius:50%;background:#8a5a33;box-shadow:inset 0 0 0 2px #3d2713}
+.tab{position:absolute;top:-14px;left:calc(var(--t)*18% + 60px);background:#e9d9a6;border:1px solid #b9ab86;border-bottom:0;padding:1px 8px;font-size:11px}
+.call{font-size:12px;color:#a33}
+.main{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hr{font-weight:bold;font-size:18px}
+.note{margin-top:14px;background:#f3e7c4;border:1px dashed #3d2713;padding:8px;font-size:12px}
+</style></head><body>
+<div class="drawer">
+<div class="pull">PULL</div>
+<div class="label">WEATHER · MIDVALE, UTAH (84047) · DRAWER 12/24/2026 · 5 AM – 10 AM</div>
+<div id="cards"></div>
+<div class="note">NOTE: Live weather feed was unreachable when this page was generated. Figures shown are illustrative placeholders, not a real forecast.</div>
+</div>
+<script>
+var d=[["5:00 AM",21,0],["6:00 AM",20,0],["7:00 AM",19,10],["8:00 AM",20,20],["9:00 AM",23,20],["10:00 AM",27,10]];
+var h="";d.forEach(function(r,i){h+='<div class="card" style="--t:'+i+';--x:'+(i%2?6:-4)+'px"><span class="tab">'+r[0].split(":")[0]+(r[0].slice(-2))+'</span><div class="call">WX 551.'+(5+i)+' .M53 2026</div><div class="main"><span class="hr">'+r[0]+'</span><span>TEMPERATURE: <b>'+r[1]+'°F</b></span><span>PRECIP. CHANCE: <b>'+r[2]+'%</b></span></div></div>'});
+document.getElementById("cards").innerHTML=h;
+</script></body></html>
