@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strip-Chart Recorder — Midvale, UT 84047 — 2026-12-25</title>
+<style>
+body{margin:0;background:#2b2a27;font-family:"Courier New",monospace;color:#222;display:flex;justify-content:center;padding:24px}
+.recorder{background:#4a4740;border:6px solid #1c1b19;border-radius:10px;padding:18px;max-width:760px;width:100%;box-shadow:0 10px 30px #000a}
+.head{display:flex;justify-content:space-between;color:#e8e2d0;font-size:13px;letter-spacing:2px;margin-bottom:10px}
+.lamp{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e33;box-shadow:0 0 8px #e33;animation:b 1s infinite}
+@keyframes b{50%{opacity:.2}}
+.paper{background:#f4efdc;background-image:linear-gradient(#c9a59a55 1px,transparent 1px),linear-gradient(90deg,#c9a59a55 1px,transparent 1px);background-size:20px 20px;border:2px solid #111;position:relative;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:18px;margin-top:10px;color:#e8e2d0;font-size:13px}
+.k{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px}
+table{width:100%;border-collapse:collapse;margin-top:12px;background:#f4efdc;font-size:14px}
+th,td{border:1px solid #333;padding:6px;text-align:center}
+th{background:#d9d2b8}
+.note{color:#b9b29c;font-size:11px;margin-top:10px}
+.pen{animation:sweep 4s ease-out}
+@keyframes sweep{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+</style></head><body>
+<div class="recorder">
+<div class="head"><span>MODEL SR-84047 · STRIP CHART RECORDER</span><span><i class="lamp"></i> REC</span></div>
+<div class="head"><span>STATION: MIDVALE, UTAH 84047</span><span>DATE: 2026-12-25 · 05:00–10:00 MST</span></div>
+<div class="paper">
+<svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" font-family="Courier New" font-size="11">
+<g stroke="#333" stroke-width="1"><line x1="50" y1="20" x2="50" y2="290"/><line x1="650" y1="20" x2="650" y2="290"/></g>
+<g fill="#a33"><text x="8" y="30">°F</text><text x="658" y="30" fill="#236">in/hr</text></g>
+<g id="ticks"></g>
+<g id="bars"></g>
+<polyline id="temp" class="pen" fill="none" stroke="#b22" stroke-width="2.5" stroke-dasharray="1200"/>
+<g id="pts"></g>
+</svg></div>
+<div class="legend"><span><i class="k" style="background:#b22"></i>TEMPERATURE (°F)</span><span><i class="k" style="background:#2a6fa8;height:10px"></i>PRECIPITATION (in)</span></div>
+<table><thead><tr><th>TIME</th><th>TEMP °F</th><th>PRECIP (in)</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="note">Values are estimated sample readings; live weather feed was unreachable when this chart was generated.</div>
+</div>
+<script>
+var d=[["5 AM",19,0],["6 AM",18,0.01],["7 AM",18,0.02],["8 AM",20,0.03],["9 AM",23,0.01],["10 AM",26,0]];
+var X=function(i){return 90+i*110},Y=function(t){return 290-(t-10)*(270/25)},P=function(p){return 290-p*5000};
+var t="",b="",r="",p="",k="";
+for(var f=10;f<=35;f+=5){k+='<text x="22" y="'+(Y(f)+4)+'">'+f+'</text>'}
+d.forEach(function(e,i){t+=X(i)+","+Y(e[1])+" ";
+b+='<rect x="'+(X(i)-14)+'" y="'+P(e[2])+'" width="28" height="'+(290-P(e[2]))+'" fill="#2a6fa8" opacity=".55"/>';
+k+='<text x="'+(X(i)-14)+'" y="308">'+e[0]+'</text>';
+p+='<circle cx="'+X(i)+'" cy="'+Y(e[1])+'" r="4" fill="#b22"/><text x="'+(X(i)-10)+'" y="'+(Y(e[1])-9)+'" fill="#b22">'+e[1]+'°</text>';
+r+="<tr><td>"+e[0]+"</td><td>"+e[1]+"</td><td>"+e[2].toFixed(2)+"</td></tr>"});
+document.getElementById("temp").setAttribute("points",t);
+document.getElementById("bars").innerHTML=b;document.getElementById("ticks").innerHTML=k;
+document.getElementById("pts").innerHTML=p;document.getElementById("rows").innerHTML=r;
+</script></body></html>
