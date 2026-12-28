@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Departures — Midvale, UT 84047 — 2026-12-28</title>
+<style>
+body{margin:0;background:#0b0c0e;color:#f5c542;font-family:"Courier New",monospace;padding:24px}
+.board{max-width:760px;margin:auto;background:#15171a;border:6px solid #2a2d33;border-radius:10px;padding:20px}
+h1{margin:0 0 4px;font-size:22px;letter-spacing:.25em;text-transform:uppercase}
+.sub{color:#8a8f98;font-size:13px;margin-bottom:18px;letter-spacing:.1em}
+.row{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;margin:8px 0;align-items:center}
+.row.head{color:#8a8f98;font-size:12px;letter-spacing:.2em}
+.cell{display:flex;gap:3px;flex-wrap:nowrap}
+.f{width:30px;height:44px;background:linear-gradient(#25282d 49%,#000 49%,#000 51%,#1d2024 51%);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;animation:flip .5s ease-out both}
+@keyframes flip{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
+.note{margin-top:18px;color:#8a8f98;font-size:12px;border-top:1px dashed #333;padding-top:10px}
+</style></head><body>
+<div class="board">
+<h1>&#9992; Departures &mdash; Midvale UT</h1>
+<div class="sub">MON 28 DEC 2026 &bull; ZIP 84047 &bull; 05:00&ndash;10:00</div>
+<div class="row head"><span>TIME</span><span>TEMP</span><span>PRECIP</span></div>
+<div id="rows"></div>
+<div class="note">Live forecast feed was unreachable when this board was generated, so these are estimated typical late-December values &mdash; not an official forecast.</div>
+</div>
+<script>
+const d=[["0500",23,0],["0600",23,0],["0700",24,5],["0800",26,10],["0900",29,10],["1000",32,5]];
+const cells=(s,i)=>[...s].map((c,k)=>`<span class="f" style="animation-delay:${(i*6+k)*0.04}s">${c}</span>`).join("");
+document.getElementById("rows").innerHTML=d.map(([h,t,p],i)=>`<div class="row"><div class="cell">${cells(h,i)}</div><div class="cell">${cells(t+"F",i)}</div><div class="cell">${cells(p+"PCT",i)}</div></div>`).join("");
+</script></body></html>
