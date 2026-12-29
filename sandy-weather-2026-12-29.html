@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midvale, UT 84047 — Handheld LCD Weather — 2026-12-29</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2b2b33;font-family:"Courier New",monospace}
+.console{width:min(420px,94vw);background:#c9c6bd;border-radius:14px 14px 60px 14px;padding:22px 22px 34px;box-shadow:inset 0 -6px 0 #a7a496,0 12px 30px #0008}
+.bezel{background:#5b5a6b;border-radius:10px 10px 36px 10px;padding:16px 18px 12px}
+.bezel small{display:block;color:#b5b3c4;font:10px/1 Arial,sans-serif;letter-spacing:2px;text-align:center;margin-bottom:8px}
+.lcd{background:#9bbc0f;color:#0f380f;padding:12px;border:3px solid #306230;image-rendering:pixelated;
+ background-image:linear-gradient(#0000 50%,#0f380f10 50%);background-size:100% 4px}
+h1{font-size:15px;margin:0 0 6px;letter-spacing:1px;text-transform:uppercase}
+.sub{font-size:11px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:3px 2px;text-align:left}
+th{border-bottom:2px solid #0f380f;font-size:11px}
+.bar{display:inline-block;height:10px;background:#0f380f;vertical-align:middle}
+.sel td:first-child::before{content:"\25B6 "}
+tr:not(.sel) td:first-child::before{content:"\00a0\00a0 "}
+.note{font-size:10px;margin-top:10px;border-top:2px dotted #0f380f;padding-top:6px}
+.blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.pad{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding:0 6px}
+.dpad{position:relative;width:78px;height:78px}
+.dpad i{position:absolute;background:#2d2d35;border-radius:3px}
+.dpad i:nth-child(1){left:26px;top:0;width:26px;height:78px}
+.dpad i:nth-child(2){left:0;top:26px;width:78px;height:26px}
+.btns{display:flex;gap:14px;transform:rotate(-22deg)}
+.btns b{width:38px;height:38px;border-radius:50%;background:#9b2a4a;box-shadow:inset 0 -4px #6e1d34;color:#c9c6bd;display:grid;place-items:center;font:11px Arial}
+.logo{font:italic 700 15px Arial,sans-serif;color:#303080;margin:14px 0 0 4px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="console">
+ <div class="bezel"><small>DOT MATRIX WITH STEREO SOUND</small>
+ <div class="lcd">
+  <h1>Midvale, UT 84047</h1>
+  <div class="sub">TUE 12/29/2026 &middot; 5AM-10AM</div>
+  <table>
+   <tr><th>TIME</th><th>TEMP</th><th>PRECIP</th></tr>
+   <tr><td>5:00a</td><td>21&deg;F <span class="bar" style="width:21px"></span></td><td>0.00 in</td></tr>
+   <tr><td>6:00a</td><td>20&deg;F <span class="bar" style="width:20px"></span></td><td>0.00 in</td></tr>
+   <tr><td>7:00a</td><td>20&deg;F <span class="bar" style="width:20px"></span></td><td>0.00 in</td></tr>
+   <tr class="sel"><td>8:00a</td><td>22&deg;F <span class="bar" style="width:22px"></span></td><td>0.00 in</td></tr>
+   <tr><td>9:00a</td><td>26&deg;F <span class="bar" style="width:26px"></span></td><td>0.00 in</td></tr>
+   <tr><td>10:00a</td><td>30&deg;F <span class="bar" style="width:30px"></span></td><td>0.00 in</td></tr>
+  </table>
+  <div class="note">Live forecast feed was unreachable when this page was generated, so values are estimated typical late-December figures &mdash; not an official forecast.</div>
+  <div class="note blink">PRESS START</div>
+ </div></div>
+ <div class="logo">Nintendo-ish&nbsp;WEATHER&nbsp;BOY</div>
+ <div class="pad"><div class="dpad"><i></i><i></i></div><div class="btns"><b>B</b><b>A</b></div></div>
+</div>
+</body>
+</html>
