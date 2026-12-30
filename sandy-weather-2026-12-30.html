@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midvale 84047 — Thermal Receipt Weather</title>
+<style>
+body{margin:0;min-height:100vh;background:#3b3f46;background-image:repeating-linear-gradient(90deg,#00000014 0 2px,transparent 2px 6px);display:flex;flex-direction:column;align-items:center;font-family:"Courier New",monospace;color:#222}
+.printer{width:340px;height:70px;margin-top:30px;background:linear-gradient(#8a909a,#5c616b);border-radius:14px 14px 0 0;box-shadow:0 6px 0 #25272c;position:relative;z-index:2}
+.printer:after{content:"";position:absolute;left:20px;right:20px;bottom:10px;height:8px;background:#0b0c0e;border-radius:4px}
+.led{position:absolute;top:12px;right:16px;width:10px;height:10px;border-radius:50%;background:#3f3;box-shadow:0 0 8px #3f3}
+.receipt{width:300px;background:#fbfaf4;padding:18px 16px 30px;margin-top:-4px;box-shadow:0 10px 30px #0008;transform-origin:top;animation:feed 2.4s steps(24) both;overflow:hidden;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+@keyframes feed{from{max-height:0}to{max-height:900px}}
+h1{font-size:18px;text-align:center;margin:0 0 4px;letter-spacing:2px}
+.c{text-align:center;font-size:12px}
+hr{border:0;border-top:2px dashed #555;margin:10px 0}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.row b{font-weight:700}
+.bar{font-size:12px;letter-spacing:1px}
+.tot{font-size:16px;font-weight:700}
+.bc{height:40px;margin:12px 10px 4px;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 5px,#fff 5px 8px,#000 8px 11px,#fff 11px 12px)}
+.note{font-size:10px;color:#555;margin-top:8px}
+</style></head><body>
+<div class="printer"><div class="led"></div></div>
+<div class="receipt">
+<h1>*** MIDVALE MART ***</h1>
+<div class="c">WEATHER DEPT · ZIP 84047</div>
+<div class="c">WED 12/30/2026 · REG #05</div>
+<hr>
+<div class="c">ITEM &nbsp;&nbsp;&nbsp;&nbsp;TEMP &nbsp;&nbsp;&nbsp;PRECIP</div>
+<hr>
+<div class="row"><span>05:00 AM</span><b>19°F</b><span>0.00 in</span></div><div class="bar">▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮</div>
+<div class="row"><span>06:00 AM</span><b>18°F</b><span>0.00 in</span></div><div class="bar">▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮</div>
+<div class="row"><span>07:00 AM</span><b>18°F</b><span>0.01 in</span></div><div class="bar">▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮</div>
+<div class="row"><span>08:00 AM</span><b>20°F</b><span>0.01 in</span></div><div class="bar">▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮</div>
+<div class="row"><span>09:00 AM</span><b>24°F</b><span>0.00 in</span></div><div class="bar">▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮</div>
+<div class="row"><span>10:00 AM</span><b>28°F</b><span>0.00 in</span></div><div class="bar">▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮▮</div>
+<hr>
+<div class="row tot"><span>SUBTOTAL PRECIP</span><span>0.02 in</span></div>
+<div class="row"><span>LOW / HIGH</span><span>18°F / 28°F</span></div>
+<hr>
+<div class="c">THANK YOU FOR SHOPPING<br>BRING A COAT · NO REFUNDS ON COLD</div>
+<div class="bc"></div>
+<div class="c" style="font-size:10px">0 8 4 0 4 7 1 2 3 0 2 0 2 6</div>
+<div class="note">Live forecast feed was unreachable when this page was generated, so values are estimated typical late-December figures &mdash; not an official forecast.</div>
+</div>
+</body></html>
