@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midvale Weather — 2027-01-01 — Vending Machine</title>
+<style>
+body{margin:0;background:#20242b;font-family:system-ui,sans-serif;display:flex;justify-content:center;padding:20px}
+.vm{max-width:860px;width:100%;background:linear-gradient(#c8102e,#8e0b20);border-radius:18px;padding:18px;box-shadow:0 20px 50px #000;color:#fff}
+h1{margin:0 0 4px;text-align:center;letter-spacing:.15em;font-size:1.4rem}
+.sub{text-align:center;font-size:.8rem;opacity:.85;margin-bottom:12px}
+.glass{background:linear-gradient(135deg,#0d1b26,#1d3447);border:6px solid #111;border-radius:10px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.slot{position:relative;background:#0a121a;border-radius:8px;padding:10px;text-align:center;overflow:hidden;min-height:150px}
+.code{position:absolute;top:6px;left:8px;font:700 .8rem monospace;color:#ffd24a}
+.coil{height:6px;margin:18px 0 6px;background:repeating-linear-gradient(90deg,#999 0 6px,#555 6px 10px);border-radius:3px}
+.item{background:#f4f1e8;color:#222;border-radius:6px;padding:8px;transition:transform .8s cubic-bezier(.5,0,1,.6)}
+.item b{display:block;font-size:2rem}.item i{font-style:normal;font-size:.8rem;opacity:.7}.item span{display:block;font:600 .85rem monospace;color:#1565c0;margin-top:2px}
+.drop .item{transform:translateY(140px);opacity:0}
+button{margin-top:8px;width:100%;border:0;border-radius:6px;background:#ffd24a;font:700 .75rem monospace;padding:6px;cursor:pointer}
+.tray{margin-top:12px;background:#000;border-radius:8px;text-align:center;padding:10px;font:.8rem monospace;color:#7CFC98}
+.note{margin-top:10px;font-size:.75rem;opacity:.85;text-align:center}
+</style></head><body><div class="vm">
+<h1>🥤 WEATHER-O-MAT 84047</h1>
+<div class="sub">Midvale, Utah · Fri Jan 1, 2027 · Morning Selections 5–10 AM</div>
+<div class="glass"><div class="slot"><div class="code">A1</div><div class="coil"></div><div class="item"><b>22°F</b><i>5 AM</i><span>💧 0.00 in</span></div><button onclick="this.parentNode.classList.toggle('drop')">SELECT A1</button></div><div class="slot"><div class="code">A2</div><div class="coil"></div><div class="item"><b>21°F</b><i>6 AM</i><span>💧 0.00 in</span></div><button onclick="this.parentNode.classList.toggle('drop')">SELECT A2</button></div><div class="slot"><div class="code">A3</div><div class="coil"></div><div class="item"><b>21°F</b><i>7 AM</i><span>💧 0.00 in</span></div><button onclick="this.parentNode.classList.toggle('drop')">SELECT A3</button></div><div class="slot"><div class="code">A4</div><div class="coil"></div><div class="item"><b>23°F</b><i>8 AM</i><span>💧 0.01 in</span></div><button onclick="this.parentNode.classList.toggle('drop')">SELECT A4</button></div><div class="slot"><div class="code">A5</div><div class="coil"></div><div class="item"><b>26°F</b><i>9 AM</i><span>💧 0.01 in</span></div><button onclick="this.parentNode.classList.toggle('drop')">SELECT A5</button></div><div class="slot"><div class="code">A6</div><div class="coil"></div><div class="item"><b>30°F</b><i>10 AM</i><span>💧 0.00 in</span></div><button onclick="this.parentNode.classList.toggle('drop')">SELECT A6</button></div></div>
+<div class="tray">▼ PUSH A SELECTION TO DROP IT · TEMP = PRICE PER CUP · 💧 = PRECIP IN TRAY ▼</div>
+<div class="note">Note: the live forecast feed was unreachable when this page was generated, so values are estimated typical early-January figures for Midvale, not an actual forecast.</div>
+</div></body></html>
