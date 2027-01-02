@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midvale Weather — 2027-01-02 — Elevator Panel</title>
+<style>
+body{margin:0;min-height:100vh;background:#2b2722;display:flex;justify-content:center;align-items:center;font-family:Georgia,serif;padding:16px;box-sizing:border-box}
+.panel{width:min(420px,100%);background:linear-gradient(145deg,#d9d5cc,#a9a49a 50%,#cfcac0);border-radius:14px;padding:22px;box-shadow:0 20px 50px #000a,inset 0 0 0 3px #eee8;color:#2a2722}
+h1{margin:0;text-align:center;font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase}
+.sub{text-align:center;font-size:.75rem;margin:4px 0 14px}
+.disp{background:#120800;border:4px solid #555;border-radius:6px;padding:12px;text-align:center;font-family:"Courier New",monospace;color:#ff7a18;text-shadow:0 0 8px #ff7a18}
+.disp .fl{font-size:.8rem;opacity:.8}.disp .t{font-size:3.2rem;line-height:1.1}.disp .p{font-size:1rem}
+.btns{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:18px 30px}
+button{aspect-ratio:1;border-radius:50%;border:5px solid #8a857b;background:radial-gradient(circle at 35% 30%,#fff,#cfcac0);font:700 1.6rem Georgia,serif;cursor:pointer;box-shadow:0 4px 6px #0005}
+button small{display:block;font-size:.6rem;font-weight:400;letter-spacing:.1em}
+button.on{border-color:#ffb020;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffc94a);box-shadow:0 0 16px #ffb020}
+.note{font-size:.7rem;text-align:center;margin-top:8px;opacity:.8}
+</style></head><body>
+<div class="panel">
+<h1>Midvale · 84047</h1>
+<div class="sub">Saturday, January 2, 2027 — press a floor (hour)</div>
+<div class="disp"><div class="fl" id="fl"></div><div class="t" id="t"></div><div class="p" id="p"></div></div>
+<div class="btns" id="b"></div>
+<div class="note">Floors 5–10 = 5 AM–10 AM. Sample data: live weather feed was unreachable when this page was generated.</div>
+</div>
+<script>
+var D=[[5,24,0,0],[6,23,0,0],[7,23,5,0],[8,25,10,0],[9,28,10,0],[10,31,5,0]];
+var b=document.getElementById('b');
+function go(i){var d=D[i];document.getElementById('fl').textContent='▲ FLOOR '+d[0]+' — '+d[0]+':00 AM';
+document.getElementById('t').textContent=d[1]+'°F';
+document.getElementById('p').textContent='PRECIP '+d[3].toFixed(2)+' in · '+d[2]+'% chance';
+[].forEach.call(b.children,function(x,j){x.className=j==i?'on':''});}
+D.forEach(function(d,i){var e=document.createElement('button');e.innerHTML=d[0]+'<small>AM</small>';e.onclick=function(){go(i)};b.appendChild(e)});
+go(0);
+</script></body></html>
